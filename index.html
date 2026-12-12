@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demos · mac, estúdio digital</title>
-<meta name="description" content="Landing pages de demonstração da mac para restaurantes, cafés e pastelarias: reservas, encomendas e caixas montáveis.">
+<title>Casas demo 2027 · mac, estúdio digital</title>
+<meta name="description" content="Casas demo 2027 da mac: cinco sites de restauração no nível que o seu pode ter. Reservas, encomendas e caixas montáveis.">
 <meta name="theme-color" content="#0344dc">
 <link rel="icon" href="https://casamac.pt/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,6 +60,7 @@ html.js .in.on{opacity:1;transform:none}
 .how h2{font:800 clamp(36px,4vw,56px)/1.02 var(--sans);letter-spacing:-.03em;margin-top:16px}
 .how ol{list-style:none;border-top:1px solid #10192126}
 .how li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid #10192126;font-size:18px}
+.how-cta{grid-column:2}
 .how li .mono{color:var(--blue);padding-top:5px}
 
 footer{background:var(--ink);color:#ffffffb3;padding:48px var(--pad);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
@@ -75,6 +76,7 @@ footer a:hover{color:var(--white)}
   .peek{display:none}
   .list-h{flex-direction:column;align-items:flex-start}.list-h .mono{text-align:left}
   .how{grid-template-columns:1fr}
+  .how-cta{grid-column:auto}
   header .mono{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html.js .in{opacity:1;transform:none}}
@@ -93,37 +95,38 @@ footer a:hover{color:var(--white)}
 <main>
 <section class="hero">
   <div class="in">
-    <span class="mono">Demos · landing pages · 2026</span>
-    <h1>Cinco casas que não existem. Ainda.</h1>
+    <span class="mono">Casas demo · coleção 2027</span>
+    <h1>O seu site pode ser assim.</h1>
   </div>
   <div class="hero-b in">
-    <p>Restaurantes, hamburgueria e doceria fictícios, desenhados e programados como se fossem clientes. Cada um com um fluxo real: reservar, encomendar, montar a caixa.</p>
-    <div class="acts"><a class="pill w" href="#demos">Ver as demos</a><a class="pill o" href="https://casamac.pt">Falar com a mac</a></div>
+    <p>Cinco casas demo, desenhadas e programadas como se fossem clientes. É este o nível que entregamos à sua casa em 2027, com reservas, encomendas e a ementa editável por si.</p>
+    <div class="acts"><a class="pill w" href="#demos">Visitar as casas</a><a class="pill o" href="https://casamac.pt">Quero o meu assim</a></div>
   </div>
 </section>
 
 <section class="list" id="demos" aria-labelledby="l-h">
   <div class="list-h">
-    <h2 id="l-h">As demos</h2>
-    <span class="mono">Todas em português de Portugal, preços em euros, prontas no telemóvel.</span>
+    <h2 id="l-h">As casas demo</h2>
+    <span class="mono">Negócios fictícios, qualidade real. Escolha a que mais se parece com a sua casa.</span>
   </div>
   <ol class="demos" id="list"></ol>
 </section>
 
 <section class="how" aria-labelledby="h-h">
-  <div><span class="mono" style="color:var(--blue)">O padrão</span><h2 id="h-h">O mesmo método em todas.</h2></div>
+  <div><span class="mono" style="color:var(--blue)">Para a sua casa</span><h2 id="h-h">O que leva do demo para o seu site.</h2></div>
   <ol>
-    <li><span class="mono">01</span>Uma referência de topo para o ritmo, uma identidade própria para a casa.</li>
-    <li><span class="mono">02</span>Fotografia real, duas fontes, paleta curta.</li>
-    <li><span class="mono">03</span>Movimento com propósito: revelar, nunca distrair.</li>
-    <li><span class="mono">04</span>Um fluxo de conversão a sério, do produto à confirmação.</li>
-    <li><span class="mono">05</span>Testado a 1440 e 390 px antes de publicar.</li>
+    <li><span class="mono">01</span>Desenho à medida da sua marca, no mesmo nível de detalhe.</li>
+    <li><span class="mono">02</span>O fluxo que vende: reserva, encomenda ou caixa montável.</li>
+    <li><span class="mono">03</span>Ementa, preços, fotos e horário editáveis por si, sem programador.</li>
+    <li><span class="mono">04</span>Rápido no telemóvel e encontrável na pesquisa e no mapa.</li>
+    <li><span class="mono">05</span>Quem desenha é quem programa e quem cuida depois.</li>
   </ol>
+  <a class="pill how-cta" href="https://casamac.pt" style="background:var(--blue);color:#fff;justify-self:start">Falar sobre a minha casa</a>
 </section>
 </main>
 
 <footer>
-  <span class="mono">© 2026 mac · Demos fictícias</span>
+  <span class="mono">© 2026 mac · Casas demo, negócios fictícios</span>
   <a class="mono" href="mailto:ola@casamac.pt">ola@casamac.pt</a>
 </footer>
 <div class="peek" id="peek" aria-hidden="true"><img src="_demos/cookr.jpg" alt="" id="peek-i"></div>
