@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demos · mac, estúdio digital</title>
+<meta name="description" content="Landing pages de demonstração da mac para restaurantes, cafés e pastelarias: reservas, encomendas e caixas montáveis.">
+<meta name="theme-color" content="#0344dc">
+<link rel="icon" href="https://casamac.pt/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700;800&family=Bai+Jamjuree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0344dc;--ink:#101921;--mist:#e1ebf2;--teal:#68d8d8;--white:#fff;--sans:"Urbanist",system-ui,sans-serif;--mono:"Bai Jamjuree",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 17px/1.55 var(--sans);color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.mono{font:500 12px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.mark{display:inline-flex;align-items:center;gap:14px}
+.mark svg{height:26px;width:auto}
+
+header{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:24px var(--pad);color:var(--white)}
+.pill{display:inline-flex;align-items:center;height:42px;padding:0 22px;border-radius:999px;font:700 15px var(--sans);transition:transform .5s var(--ease),background .3s,color .3s}
+.pill:hover{transform:translateY(-2px)}
+.pill.w{background:var(--white);color:var(--blue)}
+.pill.o{border:1px solid currentColor}
+.pill.o:hover{background:var(--white);color:var(--blue)}
+
+.hero{background:var(--blue);color:var(--white);min-height:100svh;padding:140px var(--pad) 48px;display:flex;flex-direction:column;justify-content:space-between;gap:60px}
+.hero h1{font:800 clamp(52px,7vw,104px)/.98 var(--sans);letter-spacing:-.038em;max-width:12ch;margin-top:22px}
+.hero-b{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.hero-b p{max-width:44ch;font-size:19px;color:#ffffffde}
+.hero-b .acts{display:flex;gap:12px}
+html.js .in{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+html.js .in.on{opacity:1;transform:none}
+
+.list{background:var(--ink);color:var(--white);padding:clamp(90px,10vw,140px) var(--pad)}
+.list-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px}
+.list-h h2{font:800 clamp(44px,5.4vw,76px)/1 var(--sans);letter-spacing:-.035em}
+.list-h .mono{color:#ffffff99;max-width:30ch;text-align:right}
+.demos{list-style:none;border-top:1px solid #ffffff26}
+.demo{position:relative;display:grid;grid-template-columns:90px 1fr minmax(0,360px) 40px;gap:24px;align-items:center;padding:34px 28px;border-bottom:1px solid #ffffff26;transition:background .4s,padding .6s var(--ease)}
+.demo .n{color:var(--teal)}
+.demo h3{font:700 clamp(34px,4vw,58px)/1 var(--sans);letter-spacing:-.03em;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.demo h3 small{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#ffffff80}
+.demo p{color:#ffffffb3;font-size:16px}
+.demo .go{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff40;display:grid;place-items:center;transition:background .3s,border-color .3s,transform .5s var(--ease)}
+.demo:hover{background:#ffffff08;padding-left:40px}
+.demo:hover .go{background:var(--blue);border-color:var(--blue);transform:rotate(-45deg)}
+.demo a::after{content:"";position:absolute;inset:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);border:1px solid #68d8d84d;border-radius:999px;padding:4px 10px}
+.peek{position:fixed;left:0;top:0;z-index:20;width:340px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .35s,transform .5s var(--ease);box-shadow:0 30px 60px -20px #000c}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover;object-position:top}
+.thumb{display:none}
+
+.how{background:var(--mist);padding:clamp(80px,9vw,120px) var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px)}
+.how h2{font:800 clamp(36px,4vw,56px)/1.02 var(--sans);letter-spacing:-.03em;margin-top:16px}
+.how ol{list-style:none;border-top:1px solid #10192126}
+.how li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid #10192126;font-size:18px}
+.how li .mono{color:var(--blue);padding-top:5px}
+
+footer{background:var(--ink);color:#ffffffb3;padding:48px var(--pad);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer a:hover{color:var(--white)}
+
+@media (max-width:860px){
+  .demo{grid-template-columns:1fr 40px;padding:28px 0;gap:14px}
+  .demo .n{grid-column:1/-1}
+  .demo p{grid-column:1/2}
+  .demo:hover{padding-left:0}
+  .thumb{display:block;grid-column:1/-1;border-radius:8px;overflow:hidden;aspect-ratio:16/10}
+  .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .peek{display:none}
+  .list-h{flex-direction:column;align-items:flex-start}.list-h .mono{text-align:left}
+  .how{grid-template-columns:1fr}
+  header .mono{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html.js .in{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header>
+  <a class="mark" href="https://casamac.pt" aria-label="mac, estúdio digital">
+    <svg viewBox="0 0 480 360" aria-hidden="true"><path fill="currentColor" d="M447.19 328.13V65.02L406.53 17.67C396.91 6.45 382.89 0.01 368.11 0.01H64.99V65.03H0V294.53L64.96 359.49V359.52H344.85L454.98 359.55H479.58V343.82L447.18 328.15ZM98.22 272.13H87.93L60.52 234.43V125.11H98.22ZM386.6 272.12H348.9V125.11H242.41V272.13H204.71V137.94C204.71 130.86 198.97 125.12 191.89 125.12H98.22V87.42H196.55C205.13 87.42 213.25 91.15 218.83 97.66L242.4 125.1V87.41H340.75C349.31 87.41 357.45 91.16 363.03 97.65L386.59 125.11Z"/></svg>
+    <span class="mono" style="opacity:.75">Estúdio digital</span>
+  </a>
+  <a class="pill w" href="https://casamac.pt">casamac.pt</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="in">
+    <span class="mono">Demos · landing pages · 2026</span>
+    <h1>Cinco casas que não existem. Ainda.</h1>
+  </div>
+  <div class="hero-b in">
+    <p>Restaurantes, hamburgueria e doceria fictícios, desenhados e programados como se fossem clientes. Cada um com um fluxo real: reservar, encomendar, montar a caixa.</p>
+    <div class="acts"><a class="pill w" href="#demos">Ver as demos</a><a class="pill o" href="https://casamac.pt">Falar com a mac</a></div>
+  </div>
+</section>
+
+<section class="list" id="demos" aria-labelledby="l-h">
+  <div class="list-h">
+    <h2 id="l-h">As demos</h2>
+    <span class="mono">Todas em português de Portugal, preços em euros, prontas no telemóvel.</span>
+  </div>
+  <ol class="demos" id="list"></ol>
+</section>
+
+<section class="how" aria-labelledby="h-h">
+  <div><span class="mono" style="color:var(--blue)">O padrão</span><h2 id="h-h">O mesmo método em todas.</h2></div>
+  <ol>
+    <li><span class="mono">01</span>Uma referência de topo para o ritmo, uma identidade própria para a casa.</li>
+    <li><span class="mono">02</span>Fotografia real, duas fontes, paleta curta.</li>
+    <li><span class="mono">03</span>Movimento com propósito: revelar, nunca distrair.</li>
+    <li><span class="mono">04</span>Um fluxo de conversão a sério, do produto à confirmação.</li>
+    <li><span class="mono">05</span>Testado a 1440 e 390 px antes de publicar.</li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <span class="mono">© 2026 mac · Demos fictícias</span>
+  <a class="mono" href="mailto:ola@casamac.pt">ola@casamac.pt</a>
+</footer>
+<div class="peek" id="peek" aria-hidden="true"><img src="_demos/cookr.jpg" alt="" id="peek-i"></div>
+
+<script>
+const DEMOS = [
+  { k: 'cookr', n: 'Cookr', t: 'Doceria · Lisboa', d: 'Cookies artesanais com caixa montável de 4, 6 ou 12 e levantamento na loja.', tags: ['Caixa montável', 'Encomenda'], url: 'https://maclevison.github.io/cookr-doceria/' },
+  { k: 'boorg', n: 'Boorg', t: 'Hamburgueria · Lisboa', d: 'Smash burgers com detalhe do produto, extras e saco de entrega.', tags: ['Encomenda', 'Extras'], url: 'https://maclevison.github.io/boorg-hamburgueria/' },
+  { k: 'arriba', n: 'Arriba', t: 'Mediterrânico · Costa Vicentina', d: 'Cozinha de mar com carta sazonal e reserva de mesa.', tags: ['Reserva'], url: 'https://maclevison.github.io/arriba-mediterraneo/' },
+  { k: 'ferro', n: 'Ferro', t: 'Steakhouse · Lisboa', d: 'Carnes maturadas, brasa e reserva com escolha de dia e hora.', tags: ['Reserva'], url: 'https://maclevison.github.io/ferro-steakhouse/' },
+  { k: 'lume', n: 'Lume', t: 'Menu de degustação', d: 'Restaurante de autor com menu por estações e reserva.', tags: ['Reserva'], url: 'https://maclevison.github.io/lume-restaurante/' },
+];
+const list = document.getElementById('list');
+list.innerHTML = DEMOS.map((x, i) => `<li class="demo" data-k="${x.k}">
+  <span class="n mono">${String(i + 1).padStart(2, '0')}</span>
+  <div><h3><a href="${x.url}" target="_blank" rel="noopener">${x.n}</a><small>${x.t}</small></h3><div class="tags">${x.tags.map(t => `<span>${t}</span>`).join('')}</div></div>
+  <p>${x.d}</p>
+  <span class="go" aria-hidden="true">→</span>
+  <div class="thumb"><img src="_demos/${x.k}.jpg" alt="" loading="lazy"></div>
+</li>`).join('');
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('on'), io.unobserve(e.target))), { threshold: .15 });
+document.querySelectorAll('.in').forEach(e => io.observe(e));
+
+/* cursor preview */
+const peek = document.getElementById('peek'), pi = document.getElementById('peek-i');
+let x = 0, y = 0, cx = 0, cy = 0;
+list.addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; });
+list.querySelectorAll('.demo').forEach(d => {
+  d.addEventListener('pointerenter', () => { pi.src = `_demos/${d.dataset.k}.jpg`; peek.classList.add('on'); });
+  d.addEventListener('pointerleave', () => peek.classList.remove('on'));
+});
+(function loop() { cx += (x - cx) * .14; cy += (y - cy) * .14; peek.style.left = cx + 'px'; peek.style.top = cy + 'px'; requestAnimationFrame(loop); })();
+</script>
+</body>
+</html>
