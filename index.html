@@ -38,7 +38,7 @@ html.js .in.on{opacity:1;transform:none}
 .list{background:var(--ink);color:var(--white);padding:clamp(90px,10vw,140px) var(--pad)}
 .list-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px}
 .list-h h2{font:800 clamp(44px,5.4vw,76px)/1 var(--sans);letter-spacing:-.035em}
-.list-h .mono{color:#ffffff99;max-width:30ch;text-align:right}
+.list-h .note{color:#ffffffb3;max-width:32ch;text-align:right;font-size:16px}
 .demos{list-style:none;border-top:1px solid #ffffff26}
 .demo{position:relative;display:grid;grid-template-columns:90px 1fr minmax(0,360px) 40px;gap:24px;align-items:center;padding:34px 28px;border-bottom:1px solid #ffffff26;transition:background .4s,padding .6s var(--ease)}
 .demo .n{color:var(--teal)}
@@ -74,7 +74,7 @@ footer a:hover{color:var(--white)}
   .thumb{display:block;grid-column:1/-1;border-radius:8px;overflow:hidden;aspect-ratio:16/10}
   .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
   .peek{display:none}
-  .list-h{flex-direction:column;align-items:flex-start}.list-h .mono{text-align:left}
+  .list-h{flex-direction:column;align-items:flex-start}.list-h .note{text-align:left}
   .how{grid-template-columns:1fr}
   .how-cta{grid-column:auto}
   header .mono{display:none}
@@ -107,7 +107,7 @@ footer a:hover{color:var(--white)}
 <section class="list" id="demos" aria-labelledby="l-h">
   <div class="list-h">
     <h2 id="l-h">As casas demo</h2>
-    <span class="mono">Negócios fictícios, qualidade real. Escolha a que mais se parece com a sua casa.</span>
+    <span class="note">Negócios fictícios, qualidade real. Escolha a que mais se parece com a sua casa.</span>
   </div>
   <ol class="demos" id="list"></ol>
 </section>
