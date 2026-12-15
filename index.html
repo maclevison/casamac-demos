@@ -22,13 +22,13 @@ a{color:inherit;text-decoration:none}
 
 header{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:24px var(--pad);color:var(--white)}
 .pill{display:inline-flex;align-items:center;height:42px;padding:0 22px;border-radius:999px;font:700 15px var(--sans);transition:transform .5s var(--ease),background .3s,color .3s}
-.pill:hover{transform:translateY(-2px)}
+@media (hover:hover){.pill:hover{transform:translateY(-2px)}}
 .pill.w{background:var(--white);color:var(--blue)}
 .pill.o{border:1px solid currentColor}
-.pill.o:hover{background:var(--white);color:var(--blue)}
+@media (hover:hover){.pill.o:hover{background:var(--white);color:var(--blue)}}
 
 .hero{background:var(--blue);color:var(--white);min-height:100svh;padding:140px var(--pad) 48px;display:flex;flex-direction:column;justify-content:space-between;gap:60px}
-.hero h1{font:800 clamp(52px,7vw,104px)/.98 var(--sans);letter-spacing:-.038em;max-width:12ch;margin-top:22px}
+.hero h1{font:800 clamp(52px,7vw,104px)/.98 var(--sans);letter-spacing:-.038em;max-width:12ch;margin-top:22px;text-wrap:balance}
 .hero-b{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
 .hero-b p{max-width:44ch;font-size:19px;color:#ffffffde}
 .hero-b .acts{display:flex;gap:12px}
@@ -37,7 +37,7 @@ html.js .in.on{opacity:1;transform:none}
 
 .list{background:var(--ink);color:var(--white);padding:clamp(90px,10vw,140px) var(--pad)}
 .list-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px}
-.list-h h2{font:800 clamp(44px,5.4vw,76px)/1 var(--sans);letter-spacing:-.035em}
+.list-h h2{font:800 clamp(44px,5.4vw,76px)/1 var(--sans);letter-spacing:-.035em;text-wrap:balance}
 .list-h .note{color:#ffffffb3;max-width:32ch;text-align:right;font-size:16px}
 .demos{list-style:none;border-top:1px solid #ffffff26}
 .demo{position:relative;display:grid;grid-template-columns:90px 1fr minmax(0,360px) 40px;gap:24px;align-items:center;padding:34px 28px;border-bottom:1px solid #ffffff26;transition:background .4s,padding .6s var(--ease)}
@@ -46,8 +46,8 @@ html.js .in.on{opacity:1;transform:none}
 .demo h3 small{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#ffffff80}
 .demo p{color:#ffffffb3;font-size:16px}
 .demo .go{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff40;display:grid;place-items:center;transition:background .3s,border-color .3s,transform .5s var(--ease)}
-.demo:hover{background:#ffffff08;padding-left:40px}
-.demo:hover .go{background:var(--blue);border-color:var(--blue);transform:rotate(-45deg)}
+@media (hover:hover){.demo:hover{background:#ffffff08;padding-left:40px}}
+@media (hover:hover){.demo:hover .go{background:var(--blue);border-color:var(--blue);transform:rotate(-45deg)}}
 .demo a::after{content:"";position:absolute;inset:0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tags span{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);border:1px solid #68d8d84d;border-radius:999px;padding:6px 12px}
@@ -57,20 +57,20 @@ html.js .in.on{opacity:1;transform:none}
 .thumb{display:none}
 
 .how{background:var(--mist);padding:clamp(80px,9vw,120px) var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px)}
-.how h2{font:800 clamp(36px,4vw,56px)/1.02 var(--sans);letter-spacing:-.03em;margin-top:16px}
+.how h2{font:800 clamp(36px,4vw,56px)/1.02 var(--sans);letter-spacing:-.03em;margin-top:16px;text-wrap:balance}
 .how ol{list-style:none;border-top:1px solid #10192126}
 .how li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid #10192126;font-size:18px}
 .how-cta{grid-column:2}
 .how li .mono{color:var(--blue);padding-top:5px}
 
 footer{background:var(--ink);color:#ffffffb3;padding:48px var(--pad);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-footer a:hover{color:var(--white)}
+@media (hover:hover){footer a:hover{color:var(--white)}}
 
 @media (max-width:860px){
   .demo{grid-template-columns:1fr 40px;padding:28px 0;gap:14px}
   .demo .n{grid-column:1/-1}
   .demo p{grid-column:1/2}
-  .demo:hover{padding-left:0}
+  @media (hover:hover){.demo:hover{padding-left:0}}
   .thumb{display:block;grid-column:1/-1;border-radius:8px;overflow:hidden;aspect-ratio:16/10}
   .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
   .peek{display:none}
@@ -153,6 +153,7 @@ const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e
 document.querySelectorAll('.in').forEach(e => io.observe(e));
 
 /* cursor preview */
+if (matchMedia('(hover:hover)').matches) {
 const peek = document.getElementById('peek'), pi = document.getElementById('peek-i');
 let x = 0, y = 0, cx = 0, cy = 0;
 list.addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; });
@@ -161,6 +162,7 @@ list.querySelectorAll('.demo').forEach(d => {
   d.addEventListener('pointerleave', () => peek.classList.remove('on'));
 });
 (function loop() { cx += (x - cx) * .14; cy += (y - cy) * .14; peek.style.left = cx + 'px'; peek.style.top = cy + 'px'; requestAnimationFrame(loop); })();
+}
 </script>
 </body>
 </html>
